@@ -30,23 +30,31 @@
 	      username="root" password="" 
 	      driverClassName="com.mysql.cj.jdbc.Driver"
 	      url="jdbc:mysql://localhost:3306/registro_uamdb"/>	      
-	-->      
-	
+	-->
 
-	<Resource name="jdbc/registro_uamDS" auth="Container" type="javax.sql.DataSource"
-	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
-	      username="postgres" password="" 
-	      driverClassName="org.postgresql.Driver" 
-	      url="jdbc:postgresql://localhost/>"
 
-	
-	<!-- Oracle 
-	<Resource name="jdbc/registro_uamDS" auth="Container" type="javax.sql.DataSource"
-	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
-	      username="user" password="" 
-	      driverClassName="oracle.jdbc.OracleDriver"
-	      url="jdbc:oracle:thin:@localhost:1521:registro_uamdb"/>
-	-->	
+    <Context>
+        <Resource
+                name="jdbc/registro_uamDS"
+                auth="Container"
+                type="javax.sql.DataSource"
+                maxTotal="20"
+                maxIdle="5"
+                maxWaitMillis="10000"
+                username="postgres"
+                password="TU_PASSWORD"
+                driverClassName="org.postgresql.Driver"
+                url="jdbc:postgresql://localhost:5432/registro_uam?currentSchema=public" />
+    </Context>
+
+
+    <!-- Oracle
+    <Resource name="jdbc/registro_uamDS" auth="Container" type="javax.sql.DataSource"
+          maxTotal="20" maxIdle="5" maxWaitMillis="10000"
+          username="user" password=""
+          driverClassName="oracle.jdbc.OracleDriver"
+          url="jdbc:oracle:thin:@localhost:1521:registro_uamdb"/>
+    -->
 	
 	<!-- AS/400 
 	<Resource name="jdbc/registro_uamDS" auth="Container" type="javax.sql.DataSource"
